@@ -1,0 +1,42 @@
+# Publishes to npm, with provenance, when a version tag (v0.1.0, matching package.json) is pushed.
+# Needs an NPM_TOKEN repository secret: an npm granular access token that may publish the "coaade" package.
+# npm only makes provenance for packages published from a public repository.
+name: Publish to npm
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write # signs the provenance statement
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check the tag matches the version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "The tag $GITHUB_REF_NAME doesn't match version $version in package.json" >&2
+            exit 1
+          fi
+      - name: Install
+        run: npm ci
+      - name: Test
+        run: npm test
+      - name: Publish
+        # prepublishOnly builds dist/ first.
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
