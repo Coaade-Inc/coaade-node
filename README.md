@@ -8,7 +8,7 @@ The official Node.js library for the [Coaade model API](https://docs.coaade.com/
 ## Install
 
 ```bash
-npm install coaade
+npm install @coaade/sdk
 ```
 
 ## Quickstart
@@ -16,7 +16,7 @@ npm install coaade
 Create an API key with **Call models** turned on in the [Coaade Console](https://platform.coaade.com/api-keys), and save it in the `COAADE_API_KEY` environment variable.
 
 ```ts
-import Coaade from 'coaade';
+import Coaade from '@coaade/sdk';
 
 const client = new Coaade(); // reads COAADE_API_KEY
 
@@ -30,9 +30,9 @@ const completion = await client.chat.completions.create({
 console.log(completion.choices[0].message.content);
 ```
 
-With CommonJS, use `const { Coaade } = require('coaade');`.
+With CommonJS, use `const { Coaade } = require('@coaade/sdk');`.
 
-`completion.choices[0].finish_reason` is `'stop'`, or `'length'` when the answer reached `max_tokens`, and `completion.usage` holds the token counts. Every request and response is typed: `ChatCompletion`, `ChatCompletionChunk`, `MessageParam`, `ToolParam` and the rest are exported from `coaade`.
+`completion.choices[0].finish_reason` is `'stop'`, or `'length'` when the answer reached `max_tokens`, and `completion.usage` holds the token counts. Every request and response is typed: `ChatCompletion`, `ChatCompletionChunk`, `MessageParam`, `ToolParam` and the rest are exported from `@coaade/sdk`.
 
 | Model id | Name | Plans |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ If the request fails after the stream has started, the loop throws an `APIError`
 Describe functions in `tools`, and the model can ask you to call them. Your code runs each call and sends the result back in a `tool` message, then the model answers with it.
 
 ```ts
-import Coaade, { type MessageParam, type ToolParam } from 'coaade';
+import Coaade, { type MessageParam, type ToolParam } from '@coaade/sdk';
 
 const client = new Coaade();
 
@@ -138,7 +138,7 @@ Every error the SDK throws is a `CoaadeError`, and every failed request throws a
 An `APIError` has `message`, `type`, `code` (branch on this), `param`, `status` and `requestId`, the response's `x-request-id`. Quote the request id if you contact support. Status errors also have the response `headers`, including any `x-ratelimit-*` headers, and a `RateLimitError` has `retryAfter`, in seconds.
 
 ```ts
-import Coaade, { APIConnectionError, APIStatusError, RateLimitError } from 'coaade';
+import Coaade, { APIConnectionError, APIStatusError, RateLimitError } from '@coaade/sdk';
 
 const client = new Coaade();
 
@@ -164,7 +164,7 @@ Set `maxRetries: 0` to turn retries off.
 ## Configuration
 
 ```ts
-import Coaade from 'coaade';
+import Coaade from '@coaade/sdk';
 
 const client = new Coaade({
   apiKey: process.env.MY_COAADE_KEY, // default: the COAADE_API_KEY environment variable

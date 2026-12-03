@@ -1,5 +1,5 @@
 {
-  "name": "coaade",
+  "name": "@coaade/sdk",
   "version": "0.1.0",
   "description": "The official TypeScript and JavaScript SDK for the Coaade model API",
   "keywords": [
